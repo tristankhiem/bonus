@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Offline read-only replica of https://qaarp.mantu.com/Bonusable/TeamBonus -->
+<script>window.__ORIG_PATH="/Bonusable/TeamBonus";</script>
+<script src="assets/pages.js"></script>
+<script src="assets/fixtures/_shared.js"></script>
+<script src="assets/fixtures/teambonus.js"></script>
+<script src="assets/mock.js"></script>
+<style id="replica-style">.replica-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#333;color:#fff;padding:10px 16px;border-radius:4px;font:13px "Segoe UI",sans-serif;z-index:100000;opacity:0;transition:all .3s;box-shadow:0 2px 8px rgba(0,0,0,.3);max-width:90vw}.replica-toast.show{opacity:.95;transform:translateX(-50%)}</style>
+
+    <meta charset="utf-8">
+    <title>Team Bonus - Bonusable</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <script src="assets/js/headScripts.js"></script>
+
+    <link href="assets/site.css" rel="stylesheet"/>
+
+
+    
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet">
+    <script src="assets/js/numeral.min.js"></script>
+    
+    
+    
+    
+</head>
+<body>
+    <div class="navbar navbar-fixed-top navbar-default">
+        <div class="navbar-header">
+            <a class='app-logo' href='index.html' data-orig-href="/Bonusable/" title='Mantu'></a>
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+        </div>
+        <div id="navbar" class="collapse navbar-collapse">
+            <ul class="nav navbar-nav">
+                <li><img src="data:image/png;base64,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" width="40" height="40" class="m-t-md"></li>
+            </ul>
+            <ul class="nav navbar-nav">
+
+                <li><a href="index.html" data-orig-href="/Bonusable/"><i class="fa fa-home"></i> Home</a></li>
+<li><a href="search.html" data-orig-href="/Bonusable/Search"><i class="fa fa-search"></i> Search</a></li>
+<li><a href="report.html" data-orig-href="/Bonusable/Report"><i class="fa fa-book"></i> Reports</a></li>
+<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button"><i class="fa fa-cogs"></i> Settings<span class="caret"></span></a><ul class="dropdown-menu" role="menu"><li><a href="account.html" data-orig-href="/Bonusable/Account"><i class="fa fa-briefcase"></i> Account infos</a></li><li><a href="rawfinancial.html" data-orig-href="/Bonusable/RawFinancial"><i class="fa fa-line-chart"></i> Raw financials</a></li><li><a href="profile.html" data-orig-href="/Bonusable/Profile"><i class="fa fa-user-circle"></i> Profiles</a></li><li><a href="commission-setting.html" data-orig-href="/Bonusable/Commission/Setting"><i class="fa fa-plus"></i> Commission</a></li><li><a href="import.html" data-orig-href="/Bonusable/Import"><i class="fa fa-download"></i> Import</a></li><li><a href="teambonus.html" data-orig-href="/Bonusable/TeamBonus"><i class="fa fa-files-o"></i> Team Bonus</a></li></ul></li>
+<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button"><i class="fa fa-code"></i> System Settings<span class="caret"></span></a><ul class="dropdown-menu" role="menu"><li><a href="cache.html" data-orig-href="/Bonusable/Cache"><i class="fa fa-database"></i> Cache</a></li><li><a href="healthcheck.html" data-orig-href="/Bonusable/HealthCheck"><i class="fa fa-heartbeat"></i> Health</a></li><li><a href="security.html" data-orig-href="/Bonusable/Security"><i class="fa fa-shield"></i> Security</a></li><li><a href="workertask.html" data-orig-href="/Bonusable/WorkerTask"><i class="fa fa-wrench"></i> Worker task</a></li></ul></li>
+<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button"><i class="fa fa-cloud-download"></i> Extract<span class="caret"></span></a><ul class="dropdown-menu" role="menu"><li><a href="/Bonusable/Commission/ExtractProvision" id="btnExtractProvisions" onclick="menu.showExtractProvisionModal(event)"><i class="fa fa-cloud-download"></i> Provisional & reversal commisions</a></li><li><a href="/Bonusable/CommissionPayment/ExtractCommissionPayment" id="btnExtractPayments" onclick="menu.showExtractPaymentModal(event)"><i class="fa fa-cloud-download"></i> Payments</a></li><li><a href="/Bonusable/Commission/ExtractCommissionReviews"><i class="fa fa-cloud-download"></i> N+1 Track Log</a></li></ul></li>
+<li><a href="about.html" data-orig-href="/Bonusable/About"><i class="fa fa-question"></i> About</a></li>
+
+
+
+                
+            </ul>
+            <ul class="nav navbar-nav pull-right">
+                <li class="dropdown" id="userMenu"><a class="dropdown-toggle" data-toggle="dropdown" href="#"><div><span>Demo USER</span><br /><span>demo.user@example.com | DEM001</span></div><img alt="Thumbnail" class="employee-thumbnail img-rounded" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjY2ZjOGQ4Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyNSIgcj0iMTIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMiIgeT0iNDIiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyMiIgcng9IjExIiBmaWxsPSIjZmZmIi8+PC9zdmc+" /></a><ul class="dropdown-menu dropdown-menu-right"><li><a href="/"><i class="fa fa-home"></i> Home page</a></li><li><a href="https://login.o2f-it.com/adfs/portal/updatepassword/" rel="noreferrer" target="_blank"><i class="fa fa-unlock-alt"></i> Change Password</a></li><li><a href="https://login.o2f-it.com/adfs/ls/?wa=wsignout1.0"><i class="fa fa-sign-out"></i> Logout</a></li></ul></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container-fluid" id="main">
+        <div class="row-fluid" id="mainRow">
+            <div id="alert"></div>
+                <div class="feedback-container hidden-sm hidden-xs" data-clips="/Clips/ParentBusinessService/RedirectTo/Bonusable">
+                    <div class="feedback">
+                        <div class="flag">Feedback</div>
+                    </div>
+                    <div class="btn-group">
+                        <a class="btn-secondary btn" data-backdrop="true" data-container="body" data-keyboard="true" data-show="True" data-target="#modal" data-toggle="modal" href="https://qaarp.mantu.com:443/Feedback/home/ShowReportBug?ApplicationName=Bonusable" title="Report a Bug"><i class="fa fa-bug"></i> Bug</a>
+                        <a class="btn-secondary btn" data-backdrop="true" data-container="body" data-keyboard="true" data-show="True" data-target="#modal" data-toggle="modal" href="https://qaarp.mantu.com:443/Feedback/home/ShowReportIdea?ApplicationName=Bonusable" title="Report an Idea"><i class="fa fa-lightbulb-o"></i> Idea</a>
+                        <a class="btn-secondary btn" data-backdrop="true" data-container="body" data-keyboard="true" data-show="True" data-target="#modal" data-toggle="modal" href="https://qaarp.mantu.com:443/Feedback/home/ShowApplicationDetails?ApplicationName=Bonusable" title="Application Details"><i class="fa fa-eye"></i> Details</a>
+                    </div>
+                </div>
+            
+<div class="row">
+    <div class="col-sm-12">
+        <div class="panel idt-p panel-default">
+            <div class="panel-heading idt-ph idt-ph1">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4><i class="fa fa-wrench"></i> Team Bonus</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-body no-p">
+                <div class="row bg_idt p-t-lg p-b-lg" style="display: flex; align-items: end;">
+                    <div class="col-sm-3">
+                        <div class="form-inline">
+                            <label class="input-xs m-l-md m-t-md" for="Closing_Year:" style="width: 120px; vertical-align: top;">Closing Year:</label>
+                            <div class="form-group" id="closing-year-group" style="width: 65%; min-width:250px;">
+                                <select class="form-control input-xs form-control input-xs toSelect2" data-control="select2" data-on-change="teamBonusPage.onChangeFilter()" data-placeholder="Select Closing Year" data-type="multiple" id="ClosingYears" multiple="" name="SearchTeamBonus.ClosingYears" value="2025"><option value="2027">2027</option><option value="2026">2026</option><option selected="selected" value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-inline">
+                            <label class="input-xs m-l-md m-t-md" for="Profile_Name:" style="width: 120px; vertical-align: top;">Profile Name:</label>
+                            <div class="form-group" style="width: 65%; min-width:250px;">
+                                <select class="form-control input-xs form-control input-xs select2-ajax toSelect2" data-action="/Bonusable/DataSource/SearchProfileByYearAsync" data-control="select2" data-depends-on="ClosingYears" data-on-change="teamBonusPage.onChangeFilter()" data-placeholder="Select Profile Name" data-type="multiple" id="ProfileNames" multiple="" name="ProfileNames"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-inline">
+                            <label class="input-xs m-l-md m-t-md" for="Validation_Status:" style="width: 120px; vertical-align: top;">Validation Status:</label>
+                            <div id="ValidationStatus-Filter" class="form-group" style="width: 65%; min-width: 250px;">
+                                <select class="form-control input-xs form-control input-xs toSelect2" data-control="select2" data-on-change="teamBonusPage.onChangeFilter()" data-placeholder="Select Validation Status" id="ValidationStatus" name="SearchTeamBonus.ValidationStatus"><option></option><option value="1">Pending</option><option value="2">Reached</option><option value="3">Not Reached</option></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 text-right">
+<form action="/Bonusable/TeamBonus/ImportAsync" enctype="multipart/form-data" id="importForm" method="post" onsubmit="teamBonusPage.onImportSubmit(&#39;importForm&#39;,&#39;import&#39;)" style="display: inline-block;"><input accept=".xls,.xlsx" id="fileInput" name="ImportFile" onchange="teamBonusPage.handleFormSubmit(&#39;importForm&#39;)" style="display:none;" type="file" value="" /><span class="field-validation-valid text-danger" data-valmsg-for="ImportFile" data-valmsg-replace="true"></span>                                <button type="button" class="btn btn-primary" id="import" onclick="$('#fileInput').click();" data-toggle="tooltip" data-placement="top" title="Import">
+                                    <i class="fa fa-upload"></i>
+                                </button>
+                                <div id="import-spinner" class="btn btn-primary hidden">
+                                    <i class="fa fa-circle-o-notch fa-spin"></i>
+                                </div>
+</form>
+                        <a id="extract-teambonus" data-toggle="tooltip" data-placement="top" title="Export" data-url="/Bonusable/TeamBonus/ExtractTeamBonus" class="btn btn-primary" style="background-color: none;" onclick="teamBonusPage.handleExtractTeambonus()"><i class="fa fas fa-file-excel-o excel"></i></a>
+                            <button type="button" class="btn btn-primary" id="save" onclick="teamBonusPage.handleFormSubmit('updateTeamBonusForm')" data-toggle="tooltip" data-placement="top" title="Save">
+                                <i class="fa fa-save"></i>
+                            </button>
+                            <div id="save-spinner" class="btn btn-primary hidden">
+                                <i class="fa fa-circle-o-notch fa-spin"></i>
+                            </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 text-center">
+                        <div id="team-bonus-list" data-url="/Bonusable/TeamBonus/List" style="margin: 15px;"></div>
+                        <div id="team-bonus-list-spinner" class="p-color1 inline-block hidden">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    #team-bonus-list .select2-selection {
+        min-height: 50px;
+    }
+
+    #team-bonus-list #ValidationStatus {
+        padding-top: 8px;
+    }
+
+    #team-bonus-list .select2-selection input {
+        min-width: 200px;
+    }
+
+    #team-bonus-list .form-control {
+        min-height: 50px;
+        padding: 8px;
+    }
+
+    #ValidationStatus-Filter .select2-selection {
+        min-height: 36px;
+        padding-top: 8px;
+    }
+</style>
+        </div>
+    </div>
+    <div id="modal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <span class="loading"></span>
+                <!--Loaded async-->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+    <div id="modal-lg" class="modal fade">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <span class="loading"></span>
+                <!--Loaded async-->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+    <div id="modal-overlay" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <span class="loading"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    
+<div id="modalYearPicker" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title" style="text-align-last: center">Extract payments</h4>
+            </div>
+<form action="/Bonusable/CommissionPayment/ExtractCommissionPayment" id="extractPaymentModal" method="get">                <div class="modal-body">
+                    <div class="row">
+                            <div id="yearDatePicker"></div>
+                            <input id="yearDatePickerInput" type="text" data-date-format="yyyy" name="period" hidden value="2026"/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-default" value="Download" />
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                </div>
+</form>        </div>
+    </div>
+</div>
+
+    
+<div id="modalMonthPicker" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title" style="text-align-last: center">Extract provisions</h4>
+            </div>
+<form action="/Bonusable/Commission/ExtractProvision" id="extractProvisionModal" method="get">                <div class="modal-body">
+                    <div class="row">
+                        <div id="monthDatePicker"></div>
+                        <input id="monthDatePickerInput" type="datetime" data-date-format="mm-yyyy" name="date" hidden value="10/12/2026 16:45:06" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-default" value="Download" />
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                </div>
+</form>        </div>
+    </div>
+</div>
+
+
+    <span id="AALibUrl" data-intlTelInput="/Bonusable/Scripts/intl-tel-input/js/utils.js"></span>
+    <script src="assets/js/scripts.js"></script>
+
+    
+    <script src="assets/js/teamBonus.js"></script>
+
+    <script src="assets/js/import.js"></script>
+
+<script>
+    $(document).ready(function () {
+        teamBonusPage.init();
+        importPage.init();
+    });
+</script>
+
+    
+            <div id="message-hub-announcements-modal" class="modal fade"
+                fetch-url="/Bonusable/MessageHub/AppAnnouncements"
+                mark-as-read-url="/Bonusable/MessageHub/MarkAsRead"
+                react-url="/Bonusable/MessageHub/React"
+                remove-reaction-url="/Bonusable/MessageHub/RemoveReaction"
+                ck-content-url="https://qaarp.mantu.com/MessageHub-Api/Content/MessageHub.CkContent.css"
+                data-has-content="false">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                            <h4 class="modal-title">Latest News!</h4>
+                            <span class="modal-title-caption">Latest News!</span>
+                        </div>
+                        <div class="modal-body"></div>
+                        <div class="modal-footer">
+                            <div class="modal-actions reactions flex">
+                                <div>
+                                    <button type="button" class="btn btn-primary btn-like icon-btn" data-reaction-type="Like">
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="16px" width="16px" viewBox="0 -960 960 960">
+                                            <path d="M720-120H320v-520l280-280 50 50q7 7 11.5 19t4.5 23v14l-44 174h218q32 0 56 24t24 56v80q0 7-1.5 15t-4.5 15L794-168q-9 20-30 34t-44 14ZM240-640v520H80v-520h160Z"/>
+                                        </svg>
+                                    </button>
+                                    <span class="like-count"></span>
+                                </div>
+                                <div>
+                                    <button type="button" class="btn btn-primary btn-dislike icon-btn" data-reaction-type="Dislike">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="16px" height="16px">
+                                            <path d="M240-840h400v520L360-40l-50-50q-7-7-11.5-19t-4.5-23v-14l44-174H120q-32 0-56-24t-24-56v-80q0-7 1.5-15t4.5-15l120-282q9-20 30-34t44-14Zm480 520v-520h160v520H720Z"/>
+                                        </svg>
+                                    </button>
+                                    <span class="dislike-count"></span>
+                                </div>
+                            </div>
+                            <div class="flex flex-1"></div>
+                            <div class="modal-actions flex">
+                                <button type="button" class="btn btn-primary btn-mark-as-read">Mark as read</button>
+                                <div role="separator" class="divider"></div>
+                                <button type="button" class="btn btn-primary btn-read-later" data-dismiss="modal">Read later</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="message-hub-widget-button is-hidden" id="message-hub-widget" type="button" role="button">
+                <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512">
+                    <path fill="#fff" d="M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75H192 160 64c-35.3 0-64 28.7-64 64v96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V352l8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V300.4c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4V32zm-64 76.7V240 371.3C357.2 317.8 280.5 288 200.7 288H192V192h8.7c79.8 0 156.5-29.8 215.3-83.3z" />
+                </svg>
+            </button>
+            <div class="message-hub-slidepanel is-hidden" fetch-histories-url="/Bonusable/MessageHub/AppAnnouncementHistories">
+                <div class="panel panel-message-hub">
+                    <div class="panel-heading">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjMiIGhlaWdodD0iNTQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhtbDpzcGFjZT0icHJlc2VydmUiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjExOTIiIHk9IjMyIiB3aWR0aD0iNjMiIGhlaWdodD0iNTQiLz48L2NsaXBQYXRoPjxsaW5lYXJHcmFkaWVudCB4MT0iMzEuMzY1MSIgeTE9IjE2LjEyMDUiIHgyPSI2Ny41NzI5IiB5Mj0iMTYuMTIwNSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHNwcmVhZE1ldGhvZD0icGFkIiBpZD0iZmlsbDEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzQ4MERENSIgc3RvcC1vcGFjaXR5PSIwLjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QzFBREUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCB4MT0iNC44MjQ3NCIgeTE9IjU2LjI4MjciIHgyPSI0MS4wMzI2IiB5Mj0iNTYuMjgyNyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHNwcmVhZE1ldGhvZD0icGFkIiBpZD0iZmlsbDIiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhDMUFERSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ4MERENSIgc3RvcC1vcGFjaXR5PSIwLjUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjY2xpcDApIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTE5MiAtMzIpIj48cGF0aCBkPSJNNTEuMTI5MyA0OC40MDY1QzQ5LjQxNDEgNDguNDA3IDQ3Ljg2NyA0Ny4zNzY5IDQ3LjIwNTkgNDUuNzk0Mkw0MC4xNTc1IDI4LjkyNjVDMzkuMjUyNSAyNi43NjA2IDQwLjI3NDcgMjQuMjcxMiA0Mi40NDA1IDIzLjM2NjIgNDQuNjA2NiAyMi40NjEyIDQ3LjA5NTggMjMuNDgzNSA0OC4wMDA5IDI1LjY0OTNMNTUuMDQ4NyA0Mi41MTcxQzU1Ljk1MjcgNDQuNjg0NSA1NC45Mjg2IDQ3LjE3NDYgNTIuNzYwOSA0OC4wNzg4IDUyLjI0NCA0OC4yOTQzIDUxLjY4OTQgNDguNDA1NyA1MS4xMjkzIDQ4LjQwNjUiIGZpbGw9IiM4QzFBREUiIGZpbGwtb3BhY2l0eT0iMC44NSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDQwMSAwIDAgMSAxMTg3LjE2IDIyLjc5ODQpIi8+PHBhdGggZD0iTTM1LjYyODkgNDguNDA2NUMzMy4yODA3IDQ4LjQwMzMgMzEuMzc5NiA0Ni40OTY3IDMxLjM4MzEgNDQuMTQ4NSAzMS4zODM5IDQzLjQ5MDMgMzEuNTM3NiA0Mi44NDEzIDMxLjgzMjIgNDIuMjUyNUw0MC4yODA4IDI1LjM4NDVDNDEuMzMxOSAyMy4yODYgNDMuODg1MyAyMi40MzY5IDQ1Ljk4MzggMjMuNDg4IDQ4LjA4MjMgMjQuNTM5MSA0OC45MzE0IDI3LjA5MjUgNDcuODgwMyAyOS4xOTFMMzkuNDMxNyA0Ni4wNTg1QzM4LjcxMTEgNDcuNDk4NSAzNy4yMzg4IDQ4LjQwNzUgMzUuNjI4OSA0OC40MDY1IiBmaWxsPSIjOEMxQURFIiBmaWxsLW9wYWNpdHk9IjAuNzUiIHRyYW5zZm9ybT0ibWF0cml4KDEuMDA0MDEgMCAwIDEgMTE4Ny4xNiAyMi43OTg0KSIvPjxwYXRoIGQ9Ik0zNS42MzQ0IDQ4LjQwNjVDMzQuMDI0NSA0OC40MDczIDMyLjU1MjQgNDcuNDk4NSAzMS44MzE2IDQ2LjA1OTFMMjMuMzgzIDI5LjE5MUMyMi4zMzE5IDI3LjA5MjUgMjMuMTgxIDI0LjUzOTEgMjUuMjc5NSAyMy40ODggMjcuMzc4IDIyLjQzNjkgMjkuOTMxNCAyMy4yODYgMzAuOTgyNSAyNS4zODQ1TDM5LjQzMTEgNDIuMjUyM0M0MC40ODIgNDQuMzUyMSAzOS42MzE1IDQ2LjkwNjMgMzcuNTMxNyA0Ny45NTcxIDM2Ljk0MjcgNDguMjUxNyAzNi4yOTMyIDQ4LjQwNTcgMzUuNjM0NCA0OC40MDY1IiBmaWxsPSIjOEMxQURFIiBmaWxsLW9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0ibWF0cml4KDEuMDA0MDEgMCAwIDEgMTE4Ny4xNiAyMi43OTg0KSIvPjxwYXRoIGQ9Ik0yMC4xMzMyIDQ4LjQwNjVDMTcuNzg0NiA0OC40MDMzIDE1Ljg4MzEgNDYuNDk2NyAxNS44ODYyIDQ0LjE0ODIgMTUuODg2OSA0My41ODgxIDE1Ljk5ODMgNDMuMDM0IDE2LjIxMzggNDIuNTE3MUwyMy4yNjE0IDI1LjY0OTNDMjQuMTY2MyAyMy40ODM3IDI2LjY1NTQgMjIuNDYxOCAyOC44MjA5IDIzLjM2NjcgMzAuOTg2OCAyNC4yNzE3IDMyLjAwODcgMjYuNzYwOSAzMS4xMDM3IDI4LjkyNjVMMjQuMDU2MSA0NS43OTQyQzIzLjM5NSA0Ny4zNzY5IDIxLjg0NzcgNDguNDA3IDIwLjEzMjcgNDguNDA2NSIgZmlsbD0iIzhDMUFERSIgZmlsbC1vcGFjaXR5PSIwLjM4IiB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwNDAxIDAgMCAxIDExODcuMTYgMjIuNzk4NCkiLz48cGF0aCBkPSJNNjcuNTA5OCAxNC43NjM0QzY3LjM1ODQgMTMuNTU4MSA2Ni45MjM0IDEyLjM4MzkgNjYuMTU0NiAxMS41MTEzIDY1LjMwOTUgMTAuNTUxOSA2NC4xMzMgMTAuMDI0OSA2Mi45NTI1IDkuNjk2OTQgNTkuMDE4OCA4LjYwNDc0IDU0Ljg0MjcgOS40NzQ1MiA1MC45OTQ5IDEwLjg4NTYgNDguODkzMiAxMS42NTYzIDQ2Ljg0MjIgMTIuNTg2NyA0NC44NDQ3IDEzLjYzNTIgNDIuODQ3MiAxNC42ODM3IDQwLjg5NDcgMTUuODUzMyAzOC45OSAxNy4xIDM3LjA4MTMgMTguMzQ5OSAzNS4yMTU2IDE5LjY3OTEgMzMuMzc5NSAyMS4wNTM2IDMzLjAzOTkgMjEuMzA3NiAzMi43MDE0IDIxLjU2MzIgMzIuMzYzOSAyMS44MjAzIDMyLjA0MzcgMjIuMDY0MiAzMS43NzE1IDIyLjI5MzggMzEuNDc4IDIyLjU1OTQgMzEuMzY2OSAyMi42NTk5IDMxLjI5ODUgMjIuOTE3OCAzMS40NjYzIDIzLjAxMjcgMzEuNTc3NyAyMy4wNzU4IDMxLjcxIDIzLjAwMjEgMzEuODE2OCAyMi45MzA1IDM2LjUyMDYgMTkuNzc1OSA0MS41MjQxIDE3LjE1NjcgNDYuNzIwNSAxNS4xMjggNTAuMTEwMyAxMy44MDQ2IDUzLjYyMDQgMTIuNzI0OSA1Ny4yMTYxIDEyLjU1MDIgNTguNzk1MyAxMi40NzM1IDYwLjQwNjYgMTIuNTc2NyA2MS44OTQ4IDEzLjE1OTkgNjMuMzgzMSAxMy43NDMxIDY0Ljc0NTQgMTQuODQ2NCA2NS40NTk2IDE2LjM4OSA2NS45NjMyIDE3LjQ3OCA2Ni4xMjIzIDE4Ljc0NDkgNjUuOTU3MSAxOS45NTE5IDY1LjkyNTYgMjAuMTgwNCA2NS45MzA2IDIwLjQ5NTEgNjYuMTM3NCAyMC41NDYgNjYuMjczNyAyMC41Nzk0IDY2LjM5ODUgMjAuNDU4OCA2Ni40ODg0IDIwLjM0MTkgNjYuODM1NyAxOS44ODkxIDY3LjA0MjIgMTkuMzI3OSA2Ny4xNzc3IDE4Ljc5MDggNjcuMzM2NCAxOC4xNjUxIDY3LjQ0OTYgMTcuNTI4NyA2Ny41MTU2IDE2Ljg4NjYgNjcuNTc1IDE2LjMzNSA2Ny41ODggMTUuNzc5MyA2Ny41NTM4IDE1LjIyNTUgNjcuNTQzNyAxNS4wNzE0IDY3LjUyOTIgMTQuOTE3NCA2Ny41MDk4IDE0Ljc2MzRaIiBmaWxsPSJ1cmwoI2ZpbGwxKSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDQwMSAwIDAgMSAxMTg3LjE2IDIyLjc5ODQpIi8+PHBhdGggZD0iTTQuODg3ODQgNTcuNjM5OEM1LjAzOTIgNTguODQ1MiA1LjQ3NDIzIDYwLjAxOTUgNi4yNDMgNjAuODkyMiA3LjA4ODEzIDYxLjg1MTMgOC4yNjQ2MiA2Mi4zNzg2IDkuNDQ1MSA2Mi43MDYzIDEzLjM3ODkgNjMuNzk4NSAxNy41NTQ5IDYyLjkyOSAyMS40MDI4IDYxLjUxNzYgMjMuNTA0NCA2MC43NDcgMjUuNTU1NSA1OS44MTY1IDI3LjU1MyA1OC43NjgzIDI5LjU1MDUgNTcuNzIwMSAzMS41MDI5IDU2LjU1IDMzLjQwNzYgNTUuMzAzMiAzNS4zMTYzIDU0LjA1MzMgMzcuMTgyMSA1Mi43MjQ0IDM5LjAxODEgNTEuMzQ5OCAzOS4zNTc3IDUxLjA5NTYgMzkuNjk2MiA1MC44NDAxIDQwLjAzMzcgNTAuNTgyOSA0MC4zNTM5IDUwLjMzOTMgNDAuNjI2MiA1MC4xMDk3IDQwLjkxOTYgNDkuODQzOCA0MS4wMzA3IDQ5Ljc0MzQgNDEuMDk5MSA0OS40ODU3IDQwLjkzMTMgNDkuMzkwNSA0MC44MiA0OS4zMjc0IDQwLjY4NzcgNDkuNDAxMSA0MC41ODA5IDQ5LjQ3MjcgMzUuODc3IDUyLjYyNzMgMzAuODczNiA1NS4yNDY1IDI1LjY3NzIgNTcuMjc1MyAyMi4yODc0IDU4LjU5ODkgMTguNzc3MyA1OS42Nzg0IDE1LjE4MTUgNTkuODUzMSAxMy42MDIzIDU5LjkyOTkgMTEuOTkxMSA1OS44MjY1IDEwLjUwMjggNTkuMjQzMyA5LjAxNDU4IDU4LjY2MDEgNy42NTI3OCA1Ny41NTYzIDYuOTM4NjIgNTYuMDE0NyA2LjQzNDkzIDU0LjkyNTcgNi4yNzQ1NSA1My42NTkxIDYuNDQxMDMgNTIuNDUxOCA2LjQ3MjU4IDUyLjIyMzMgNi40Njc1NCA1MS45MDg3IDYuMjYwNzcgNTEuODU4IDYuMTI0NTEgNTEuODI0NCA1Ljk5OTY1IDUxLjk0NSA1LjkwOTc4IDUyLjA2MTkgNS41NjI1IDUyLjUxNDcgNS4zNTU5OSA1My4wNzU5IDUuMjE5MiA1My42MTMyIDUuMDYwNDkgNTQuMjM5MSA0Ljk0NzggNTQuODc1OSA0Ljg4MiA1NS41MTgyIDQuODIyNTIgNTYuMDY5OSA0LjgwOTc0IDU2LjYyNTIgNC44NDM4MyA1Ny4xNzkgNC44NTM5IDU3LjMzMjUgNC44Njg1NiA1Ny40ODYgNC44ODc4NCA1Ny42Mzk4WiIgZmlsbD0idXJsKCNmaWxsMikiIHRyYW5zZm9ybT0ibWF0cml4KDEuMDA0MDEgMCAwIDEgMTE4Ny4xNiAyMi43OTg0KSIvPjwvZz48L3N2Zz4=" class="logo" alt="Mantu Logo">
+                        <button type="button" class="close">
+                            <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+                        </button>
+                        <div class="search-container d-flex justify-content-center h-100">
+                            <div class="search-bar">
+                                <input class="search_input" type="text" name="search" placeholder="Search announcement subject">
+                                <a href="#" class="search-icon"><i class="fa fa-search"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="announcement-header">
+                        <div class="announcement-header-item">Announcements</div>
+                    </div>
+                    <div class="announcement-container">
+                        <div class="no-data is-hidden">
+                            <div class="no-data-message">There's no announcement</div>
+                        </div>
+                        <div class="loading-indicator">
+                            <em class="fa fa-spin fa-spinner fa-2x"></em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <script src="assets/js/MessageHub.js"></script>
+        
+</body>
+</html>

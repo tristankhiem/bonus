@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Offline read-only replica of https://qaarp.mantu.com/Bonusable/Account -->
+<script>window.__ORIG_PATH="/Bonusable/Account";</script>
+<script src="assets/pages.js"></script>
+<script src="assets/fixtures/_shared.js"></script>
+<script src="assets/fixtures/account.js"></script>
+<script src="assets/mock.js"></script>
+<style id="replica-style">.replica-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#333;color:#fff;padding:10px 16px;border-radius:4px;font:13px "Segoe UI",sans-serif;z-index:100000;opacity:0;transition:all .3s;box-shadow:0 2px 8px rgba(0,0,0,.3);max-width:90vw}.replica-toast.show{opacity:.95;transform:translateX(-50%)}</style>
+
+    <meta charset="utf-8">
+    <title>Accounts - Bonusable</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <script src="assets/js/headScripts.js"></script>
+
+    <link href="assets/site.css" rel="stylesheet"/>
+
+
+    
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet">
+    <script src="assets/js/numeral.min.js"></script>
+    
+    
+    
+    
+</head>
+<body>
+    <div class="navbar navbar-fixed-top navbar-default">
+        <div class="navbar-header">
+            <a class='app-logo' href='index.html' data-orig-href="/Bonusable/" title='Mantu'></a>
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+        </div>
+        <div id="navbar" class="collapse navbar-collapse">
+            <ul class="nav navbar-nav">
+                <li><img src="data:image/png;base64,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" width="40" height="40" class="m-t-md"></li>
+            </ul>
+            <ul class="nav navbar-nav">
+
+                <li><a href="index.html" data-orig-href="/Bonusable/"><i class="fa fa-home"></i> Home</a></li>
+<li><a href="search.html" data-orig-href="/Bonusable/Search"><i class="fa fa-search"></i> Search</a></li>
+<li><a href="report.html" data-orig-href="/Bonusable/Report"><i class="fa fa-book"></i> Reports</a></li>
+<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button"><i class="fa fa-cogs"></i> Settings<span class="caret"></span></a><ul class="dropdown-menu" role="menu"><li><a href="account.html" data-orig-href="/Bonusable/Account"><i class="fa fa-briefcase"></i> Account infos</a></li><li><a href="rawfinancial.html" data-orig-href="/Bonusable/RawFinancial"><i class="fa fa-line-chart"></i> Raw financials</a></li><li><a href="profile.html" data-orig-href="/Bonusable/Profile"><i class="fa fa-user-circle"></i> Profiles</a></li><li><a href="commission-setting.html" data-orig-href="/Bonusable/Commission/Setting"><i class="fa fa-plus"></i> Commission</a></li><li><a href="import.html" data-orig-href="/Bonusable/Import"><i class="fa fa-download"></i> Import</a></li><li><a href="teambonus.html" data-orig-href="/Bonusable/TeamBonus"><i class="fa fa-files-o"></i> Team Bonus</a></li></ul></li>
+<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button"><i class="fa fa-code"></i> System Settings<span class="caret"></span></a><ul class="dropdown-menu" role="menu"><li><a href="cache.html" data-orig-href="/Bonusable/Cache"><i class="fa fa-database"></i> Cache</a></li><li><a href="healthcheck.html" data-orig-href="/Bonusable/HealthCheck"><i class="fa fa-heartbeat"></i> Health</a></li><li><a href="security.html" data-orig-href="/Bonusable/Security"><i class="fa fa-shield"></i> Security</a></li><li><a href="workertask.html" data-orig-href="/Bonusable/WorkerTask"><i class="fa fa-wrench"></i> Worker task</a></li></ul></li>
+<li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button"><i class="fa fa-cloud-download"></i> Extract<span class="caret"></span></a><ul class="dropdown-menu" role="menu"><li><a href="/Bonusable/Commission/ExtractProvision" id="btnExtractProvisions" onclick="menu.showExtractProvisionModal(event)"><i class="fa fa-cloud-download"></i> Provisional & reversal commisions</a></li><li><a href="/Bonusable/CommissionPayment/ExtractCommissionPayment" id="btnExtractPayments" onclick="menu.showExtractPaymentModal(event)"><i class="fa fa-cloud-download"></i> Payments</a></li><li><a href="/Bonusable/Commission/ExtractCommissionReviews"><i class="fa fa-cloud-download"></i> N+1 Track Log</a></li></ul></li>
+<li><a href="about.html" data-orig-href="/Bonusable/About"><i class="fa fa-question"></i> About</a></li>
+
+
+
+                
+            </ul>
+            <ul class="nav navbar-nav pull-right">
+                <li class="dropdown" id="userMenu"><a class="dropdown-toggle" data-toggle="dropdown" href="#"><div><span>Anh Khanh Linh LE</span><br /><span>ale@mantu.com | ALE073</span></div><img alt="Thumbnail" class="employee-thumbnail img-rounded" src="data:image/jpg;base64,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" /></a><ul class="dropdown-menu dropdown-menu-right"><li><a href="/"><i class="fa fa-home"></i> Home page</a></li><li><a href="https://login.o2f-it.com/adfs/portal/updatepassword/" rel="noreferrer" target="_blank"><i class="fa fa-unlock-alt"></i> Change Password</a></li><li><a href="https://login.o2f-it.com/adfs/ls/?wa=wsignout1.0"><i class="fa fa-sign-out"></i> Logout</a></li></ul></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container-fluid" id="main">
+        <div class="row-fluid" id="mainRow">
+            <div id="alert"></div>
+                <div class="feedback-container hidden-sm hidden-xs" data-clips="/Clips/ParentBusinessService/RedirectTo/Bonusable">
+                    <div class="feedback">
+                        <div class="flag">Feedback</div>
+                    </div>
+                    <div class="btn-group">
+                        <a class="btn-secondary btn" data-backdrop="true" data-container="body" data-keyboard="true" data-show="True" data-target="#modal" data-toggle="modal" href="https://qaarp.mantu.com:443/Feedback/home/ShowReportBug?ApplicationName=Bonusable" title="Report a Bug"><i class="fa fa-bug"></i> Bug</a>
+                        <a class="btn-secondary btn" data-backdrop="true" data-container="body" data-keyboard="true" data-show="True" data-target="#modal" data-toggle="modal" href="https://qaarp.mantu.com:443/Feedback/home/ShowReportIdea?ApplicationName=Bonusable" title="Report an Idea"><i class="fa fa-lightbulb-o"></i> Idea</a>
+                        <a class="btn-secondary btn" data-backdrop="true" data-container="body" data-keyboard="true" data-show="True" data-target="#modal" data-toggle="modal" href="https://qaarp.mantu.com:443/Feedback/home/ShowApplicationDetails?ApplicationName=Bonusable" title="Application Details"><i class="fa fa-eye"></i> Details</a>
+                    </div>
+                </div>
+            
+<div class=" row panel-heading idt-ph idt-ph1 m-b-lg">
+    <div class="row">
+        <div class="col-md-12">
+            <h5><i class="fa fa-briefcase"></i> Corp. Account & Account & Projects</h5>
+        </div>
+    </div>
+</div>
+
+<ul class="row nav nav-tabs">
+    <li role="presentation" class="m-l-lg active" idt-tab id="searchTab"><a href="#" onclick="idtVisibilityHelper.showTab('searchTab')">Search</a></li>
+        <li role="presentation" class="m-l-lg" idt-tab id="snapshotsTab"><a href="#" onclick="idtVisibilityHelper.showTab('snapshotsTab')">Snapshots</a></li>
+        <li role="presentation" class="m-l-lg" idt-tab id="accountOpeningTab"><a href="#" onclick="idtVisibilityHelper.showTab('accountOpeningTab')">Account openings</a></li>
+        <li role="presentation" class="m-l-lg " idt-tab id="sampleTab"><a href="#" onclick="idtVisibilityHelper.showTab('sampleTab')">Sample</a></li>
+</ul>
+
+<div class="row " id="searchTabContent" idt-tab-content>
+    
+<div class="panel panel-default idt-p">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="filter form-inline ">
+                    <label class="input-xs m-l-md" for="As_of:">As of:</label>
+                    <div class="form-group">
+                        <input type="datetime-local" id="asOf" name="AsOf" class="form-control input-datetime-xs" value="2026-12-10T16:39:10" />
+                    </div>
+                    <label class="input-xs m-l-md" for="Search_level:">Search level:</label>
+                    <div class="form-group" style="width: 150px">
+                        <select Id="levelId" class="form-control input-xs form-control input-xs toSelect2" data-control="select2" data-minimum-input-length="0" data-on-change="accountPage.onChangeLevel()" data-placeholder="level" id="Level" name="Level" value="1"><option selected="selected" value="1">Account</option><option value="2">Project</option></select>
+                    </div>
+                    <div class="form-group" style="width: 200px" id="searchAccountId">
+                        <select class="select2-ajax toSelect2" data-action="/Bonusable/DataSource/SearchAllAccounts" data-control="select2" data-placeholder="Account" id="accountId" name="accountId"></select>
+                    </div>
+                    <div class="form-group hidden" style="width: 100px" id="searchProjectId">
+                        <input class="form-control input-xs fix-width" data-lpignore="true" id="projectId" name="projectId" placeholder="Project ID" type="number" value="" />
+                    </div>
+
+                    <button onclick="accountPage.getSearchData()" class="btn btn-xs btn-primary"><i class="fa fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div id="accountData" data-url="/Bonusable/Account/GetData"></div>
+                <div id="accountData-spinner" class="col-sm-offset-6 p-color1 m-t-lg m-b-lg hidden">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x m-t-sm"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+    <div class="row hideTab" id="snapshotsTabContent" idt-tab-content>
+        <div class="panel panel-default idt-p">
+    <div class="row panel-body">
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="panel idt-p panel-default">
+                        <div class="panel-heading idt-ph idt-ph1">Get Abc Snapshot</div>
+                        <div class="panel-body">
+                            <div class="row">
+<form action="/Bonusable/Account/Import" data-ajax="true" data-ajax-begin="idtVisibilityHelper.toggleSpinner(&#39;importAccounts&#39;)" data-ajax-complete="idtResponseHandler.redirectResponseHandler(xhr, status, &#39;importAccounts&#39;,null)" data-ajax-method="POST" id="refreshForm" method="post">                                    <div class="alert alert-info">
+                                        This will not work if you don't have permission on ABC/Project V2 on all entity relationship<br />
+                                        In that case you need to use the schedule and the task ImportAccount (arp.mantu.com/Bonusable/Account/ScheduleImport)<br />
+                                    </div>
+                                    <table class="table table-condensed table-idt font-sm">
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-left no-t-border">Exc. account without project:</td>
+                                                <td class="text-left no-t-border">
+                                                    <input checked="checked" data-val="true" data-val-required="The ExcludeAccountWithoutProject field is required." id="ExcludeAccountWithoutProject" name="ExcludeAccountWithoutProject" type="checkbox" value="true" /><input name="ExcludeAccountWithoutProject" type="hidden" value="false" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-left">Page size:</td>
+                                                <td class="text-left">
+                                                    <input class="form-control input-xs" data-val="true" data-val-number="The field PageSize must be a number." data-val-required="The PageSize field is required." id="PageSize" name="PageSize" placeholder="Page size" type="number" value="25000" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-left"></td>
+                                                <td class="text-left">
+                                                    <div class="pull-right">
+                                                        <button class="btn btn-primary m-t-xs" id="importAccounts">
+                                                            <i class="fa fa-download"></i> Import
+                                                        </button>
+                                                        <div id="importAccounts-spinner" class="p-color1 m-t-sm hidden">
+                                                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+</form>                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-4">
+                    <div class="panel idt-p panel-default">
+                        <div class="panel-heading idt-ph idt-ph1">Existing snapshots</div>
+                        <div class="panel-body no-p">
+                            <table class="table table-condensed table-idt font-sm" style="margin: 0; box-shadow: none">
+                                <tbody>
+                                        <tr>
+                                            <td class="text-right">02-Dec-25 01:05:49.687</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Dec-25 01:10:18.164</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Dec-25 01:03:55.180</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Dec-25 01:03:13.165</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Dec-25 01:05:43.133</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Dec-25 01:01:38.672</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Dec-25 01:03:37.694</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Dec-25 01:03:48.072</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Dec-25 01:08:47.843</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Dec-25 01:05:52.606</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Dec-25 01:08:32.228</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Dec-25 01:22:51.067</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Dec-25 01:02:42.641</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Dec-25 01:15:37.018</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Dec-25 01:02:42.330</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Dec-25 01:02:17.109</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Dec-25 01:01:38.639</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Dec-25 01:03:48.142</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Dec-25 01:17:40.094</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Dec-25 01:02:19.038</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Dec-25 01:03:27.519</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Dec-25 01:04:33.358</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Dec-25 01:04:07.142</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Dec-25 01:05:43.774</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Dec-25 01:04:15.709</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Dec-25 01:01:58.838</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Dec-25 01:10:35.265</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Dec-25 01:05:38.602</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Dec-25 01:03:15.723</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">31-Dec-25 01:03:44.809</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Jan-26 01:12:46.018</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Jan-26 01:05:28.467</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Jan-26 01:02:51.270</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Jan-26 01:05:38.848</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Jan-26 01:02:16.034</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Jan-26 01:05:11.759</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Jan-26 01:05:58.464</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Jan-26 01:05:44.831</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Jan-26 01:02:11.645</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Jan-26 01:02:31.452</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Jan-26 01:03:53.222</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Jan-26 01:04:17.864</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Jan-26 01:03:26.404</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Jan-26 01:03:59.627</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Jan-26 01:04:30.402</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Jan-26 01:03:13.571</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Jan-26 01:19:50.196</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Jan-26 01:04:52.388</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Jan-26 01:02:58.150</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Jan-26 01:06:14.373</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Jan-26 01:03:09.866</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Jan-26 01:06:00.960</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Jan-26 01:06:46.988</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Jan-26 01:16:19.989</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Jan-26 01:05:25.210</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Jan-26 01:02:14.954</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Jan-26 04:25:23.160</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Jan-26 01:06:04.234</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Jan-26 07:30:59.875</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Jan-26 01:02:55.363</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Jan-26 01:03:16.441</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">31-Jan-26 01:05:29.809</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Feb-26 01:02:46.886</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Feb-26 01:01:22.978</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Feb-26 01:03:27.661</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Feb-26 01:03:11.554</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Feb-26 01:05:33.965</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Feb-26 01:05:30.031</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Feb-26 01:01:50.179</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Feb-26 01:01:22.776</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Feb-26 01:04:34.216</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Feb-26 01:03:10.147</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Feb-26 01:09:40.058</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Feb-26 01:06:42.672</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Feb-26 01:09:58.814</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Feb-26 01:21:52.152</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Feb-26 01:03:53.644</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Feb-26 01:03:23.578</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Feb-26 01:04:58.652</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Feb-26 01:08:26.957</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Feb-26 01:08:46.027</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Feb-26 01:09:04.682</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Feb-26 01:26:09.561</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Feb-26 01:23:48.155</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Feb-26 01:08:56.597</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Feb-26 01:04:03.043</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Feb-26 01:09:07.928</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Feb-26 01:13:08.822</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Feb-26 01:09:55.518</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Feb-26 01:08:43.946</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Mar-26 01:10:02.799</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Mar-26 01:10:10.089</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Mar-26 01:07:46.572</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Mar-26 01:14:26.310</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Mar-26 01:06:45.051</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Mar-26 01:11:54.163</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Mar-26 01:08:38.560</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Mar-26 01:13:21.980</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Mar-26 01:10:26.531</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Mar-26 01:15:47.429</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Mar-26 01:11:44.757</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Mar-26 01:13:01.666</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Mar-26 01:08:03.370</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Mar-26 01:26:50.549</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Mar-26 01:08:57.820</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Mar-26 01:08:57.521</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Mar-26 01:04:55.192</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Mar-26 01:13:38.227</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Mar-26 01:10:26.056</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Mar-26 01:13:43.798</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Mar-26 01:26:33.724</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Mar-26 01:07:29.851</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Mar-26 01:15:52.304</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Mar-26 05:07:01.190</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Mar-26 01:10:31.012</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Mar-26 01:14:31.974</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Mar-26 01:13:13.517</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Mar-26 01:12:28.592</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Mar-26 01:07:48.422</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Mar-26 01:08:44.038</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">31-Mar-26 01:11:01.024</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Apr-26 01:17:39.674</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Apr-26 01:11:30.805</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Apr-26 01:13:35.725</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Apr-26 01:11:49.999</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Apr-26 01:11:14.142</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Apr-26 01:07:20.090</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Apr-26 01:12:58.623</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Apr-26 01:13:04.741</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Apr-26 01:10:18.277</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Apr-26 01:12:59.322</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Apr-26 01:09:23.979</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Apr-26 01:12:48.351</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Apr-26 01:16:53.984</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Apr-26 01:10:56.300</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Apr-26 01:10:28.449</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Apr-26 01:15:46.254</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Apr-26 01:11:32.290</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Apr-26 01:08:22.288</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Apr-26 01:10:47.713</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Apr-26 01:15:57.869</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Apr-26 01:14:58.478</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Apr-26 01:19:40.185</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Apr-26 01:11:10.210</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Apr-26 01:13:04.341</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Apr-26 01:12:58.235</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Apr-26 01:05:57.574</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Apr-26 01:16:47.210</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Apr-26 01:14:09.293</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Apr-26 01:19:10.864</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Apr-26 01:14:58.530</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-May-26 01:16:41.167</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-May-26 01:11:27.474</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-May-26 01:13:07.084</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-May-26 01:10:46.213</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-May-26 01:15:21.723</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-May-26 01:19:09.000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-May-26 01:14:34.230</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-May-26 01:17:05.936</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-May-26 06:54:39.646</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-May-26 09:33:41.343</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-May-26 01:22:16.580</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-May-26 01:10:28.124</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-May-26 01:12:00.202</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-May-26 01:19:26.282</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-May-26 01:02:32.510</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-May-26 01:02:13.232</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-May-26 01:02:49.298</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-May-26 07:23:19.452</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-May-26 01:03:16.377</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-May-26 01:01:32.296</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-May-26 01:02:58.434</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-May-26 01:03:30.715</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-May-26 01:02:31.145</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-May-26 01:03:25.870</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-May-26 01:02:18.639</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-May-26 01:04:32.029</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-May-26 01:04:03.179</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-May-26 01:03:50.146</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-May-26 01:06:12.372</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-May-26 01:02:11.348</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">31-May-26 01:01:41.639</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Jun-26 01:02:52.886</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Jun-26 01:03:31.136</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Jun-26 01:04:40.399</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Jun-26 01:01:53.399</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Jun-26 01:59:46.107</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Jun-26 02:48:59.160</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Jun-26 01:03:37.987</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Jun-26 01:05:32.630</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Jun-26 01:09:56.950</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Jun-26 01:05:12.640</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Jun-26 01:03:20.300</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Jun-26 01:04:33.146</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Jun-26 01:03:45.663</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Jun-26 01:03:29.017</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Jun-26 01:02:24.164</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Jun-26 01:03:11.481</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Jun-26 01:05:18.663</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Jun-26 01:02:29.459</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Jun-26 01:02:12.129</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Jun-26 01:04:54.317</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Jun-26 01:02:51.684</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Jun-26 01:04:57.532</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Jun-26 01:03:24.699</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Jun-26 04:14:07.694</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Jun-26 01:04:38.299</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Jul-26 01:04:36.974</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Jul-26 01:01:42.563</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Jul-26 01:04:36.240</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Jul-26 01:01:49.543</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Jul-26 01:05:26.187</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Jul-26 01:02:01.226</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Jul-26 01:03:54.374</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Jul-26 01:03:21.446</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Jul-26 01:02:48.726</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Jul-26 01:09:01.940</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Jul-26 01:03:48.287</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Jul-26 01:04:29.986</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Jul-26 01:05:16.689</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Jul-26 01:04:38.558</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Jul-26 01:05:18.568</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Jul-26 01:01:40.457</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Jul-26 01:01:51.721</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Jul-26 01:03:01.989</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Jul-26 01:05:32.595</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Jul-26 03:06:28.771</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Jul-26 01:06:09.477</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Jul-26 01:03:01.535</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Jul-26 01:05:13.986</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Jul-26 01:03:06.104</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Jul-26 01:01:49.760</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Jul-26 01:02:17.823</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Jul-26 01:03:08.135</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Jul-26 01:05:09.604</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Jul-26 01:03:11.671</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Jul-26 01:02:12.092</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">31-Jul-26 01:04:58.249</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Aug-26 01:03:56.638</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Aug-26 01:02:20.751</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Aug-26 01:04:27.997</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Aug-26 01:04:11.324</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Aug-26 01:03:32.570</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Aug-26 01:03:23.663</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Aug-26 01:06:30.918</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Aug-26 01:01:21.774</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Aug-26 01:03:23.328</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Aug-26 01:02:03.636</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Aug-26 01:03:12.952</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Aug-26 01:02:40.177</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Aug-26 01:02:44.935</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Aug-26 01:02:03.528</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Aug-26 01:04:26.272</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Aug-26 01:04:11.224</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Aug-26 01:05:02.772</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Aug-26 01:03:53.268</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Aug-26 01:01:38.293</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Aug-26 01:03:19.761</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Aug-26 01:03:03.190</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Aug-26 01:04:06.158</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Aug-26 01:01:19.384</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Aug-26 01:04:56.730</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Aug-26 01:02:18.689</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Aug-26 01:04:07.980</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Aug-26 01:05:06.220</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Aug-26 01:03:41.223</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Aug-26 01:05:59.410</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Aug-26 01:02:39.353</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">31-Aug-26 01:02:03.515</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Sep-26 01:05:23.428</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Sep-26 01:05:11.038</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Sep-26 01:04:54.972</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Sep-26 01:02:13.246</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Sep-26 01:03:56.626</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Sep-26 01:04:12.247</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Sep-26 01:05:50.223</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Sep-26 01:03:28.596</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Sep-26 01:02:23.093</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Sep-26 01:04:48.353</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Sep-26 01:04:05.858</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Sep-26 01:02:29.400</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Sep-26 01:01:35.959</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Sep-26 01:02:32.780</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Sep-26 01:06:14.012</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Sep-26 01:04:21.755</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Sep-26 01:05:39.602</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Sep-26 01:06:11.845</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Sep-26 01:03:25.690</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Sep-26 01:03:57.550</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Sep-26 01:03:09.596</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Sep-26 01:03:27.157</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Sep-26 01:03:14.023</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Sep-26 01:04:27.223</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Sep-26 01:03:34.194</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Sep-26 01:03:35.612</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Sep-26 01:02:23.363</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Sep-26 01:05:16.425</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Sep-26 01:02:54.366</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Sep-26 01:02:50.445</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Oct-26 01:02:00.203</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Oct-26 01:09:37.847</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Oct-26 01:02:12.772</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Oct-26 01:05:52.034</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Oct-26 01:04:26.398</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Oct-26 01:01:36.411</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Oct-26 01:05:49.186</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Oct-26 01:05:23.465</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Oct-26 01:04:12.593</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Oct-26 01:05:37.689</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Oct-26 01:05:33.849</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Oct-26 01:04:14.293</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Oct-26 01:01:54.470</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Oct-26 01:01:41.104</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Oct-26 03:36:02.543</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Oct-26 01:01:28.729</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Oct-26 01:02:19.971</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Oct-26 01:01:46.603</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Oct-26 01:03:54.050</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Oct-26 01:05:33.876</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Oct-26 01:01:45.041</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Oct-26 01:03:04.361</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Oct-26 01:02:49.253</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Oct-26 01:04:31.035</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Oct-26 01:02:45.662</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Oct-26 01:01:28.402</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Oct-26 01:03:02.104</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Oct-26 01:05:39.942</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Oct-26 01:04:31.046</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">31-Oct-26 01:34:37.392</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Nov-26 01:03:56.624</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Nov-26 01:01:52.861</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Nov-26 01:02:12.299</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Nov-26 01:03:19.729</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Nov-26 01:05:37.631</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Nov-26 01:04:00.545</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Nov-26 01:03:49.595</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Nov-26 01:03:40.970</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Nov-26 01:02:11.863</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Nov-26 01:02:23.943</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">11-Nov-26 01:06:21.005</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">12-Nov-26 01:05:35.100</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">13-Nov-26 01:02:56.709</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">14-Nov-26 01:03:54.476</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">15-Nov-26 01:01:28.461</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">16-Nov-26 01:01:42.544</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">17-Nov-26 01:03:47.784</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">18-Nov-26 01:01:39.965</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">19-Nov-26 01:04:09.898</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">20-Nov-26 01:01:49.469</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">21-Nov-26 01:03:41.476</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">22-Nov-26 01:01:49.806</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">23-Nov-26 01:02:45.739</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">24-Nov-26 01:04:58.809</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">25-Nov-26 01:02:56.496</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">26-Nov-26 01:02:56.125</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">27-Nov-26 01:03:47.068</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">28-Nov-26 01:01:00.639</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">29-Nov-26 01:01:54.564</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">30-Nov-26 01:06:16.253</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">01-Dec-26 01:04:10.069</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">02-Dec-26 01:01:59.875</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">03-Dec-26 01:01:16.132</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">04-Dec-26 01:04:51.598</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">05-Dec-26 01:01:52.203</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">06-Dec-26 01:01:26.705</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">07-Dec-26 01:01:35.832</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">08-Dec-26 01:02:15.726</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">09-Dec-26 01:04:06.162</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right">10-Dec-26 01:01:32.874</td>
+                                        </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="panel idt-p panel-default">
+                        <div class="panel-heading idt-ph idt-ph1">Cleanup snapshots</div>
+                        <div class="panel-body no-p">
+<form action="/Bonusable/Account/CleanUp" data-ajax="true" data-ajax-begin="idtVisibilityHelper.toggleSpinner(&#39;cleanUpAccounts&#39;)" data-ajax-complete="idtResponseHandler.redirectResponseHandler(xhr, status, &#39;cleanUpAccounts&#39;,null)" data-ajax-method="POST" id="cleanUpForm" method="post">                                <table class="table table-condensed table-idt font-sm">
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-left no-t-border">Start date:</td>
+                                            <td class="text-left no-t-border"><input class="form-control input-xs" data-val="true" data-val-date="The field StartCleanup must be a date." data-val-required="The StartCleanup field is required." id="startCleanup" name="StartCleanup" type="text" value="01-Jan-20 00:00:00.000" /></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left">End date:</td>
+                                            <td class="text-left"> <input class="form-control input-xs" data-val="true" data-val-date="The field EndCleanUp must be a date." data-val-required="The EndCleanUp field is required." id="endCleanUp" name="EndCleanUp" type="text" value="10-Dec-25 16:39:10.636" /></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left"></td>
+                                            <td class="text-left">
+                                                <div class="pull-right">
+                                                    <button class="btn btn-primary m-t-xs" id="cleanUpAccounts">
+                                                        <i class="fa fa-trash"></i> Clean up snapshots
+                                                    </button>
+                                                    <div id="cleanUpAccounts-spinner" class="p-color1 m-t-sm hidden">
+                                                        <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+</form>                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+    <div class="row hideTab" id="accountOpeningTabContent" idt-tab-content>
+        <div class="panel panel-default idt-p">
+    <div class="row panel-body">
+        <div class="col-sm-12">
+            <div class="col-sm-4">
+                <div class="panel idt-p panel-default">
+                    <div class="panel-heading idt-ph idt-ph1">Get 'ABC' projects for all account openings</div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+<form action="/Bonusable/Account/ImportProjects" data-ajax="true" data-ajax-begin="new function(){idtVisibilityHelper.toggleSpinner(&#39;importProjects&#39;); idtVisibilityHelper.hideElement(&#39;importProjects-response&#39;);}" data-ajax-complete="idtResponseHandler.responseHandler(xhr, status, &#39;importProjects&#39;,accountPage.importProjectSuccessCallback,accountPage.importProjectErrorCallback)" data-ajax-method="POST" id="refreshForm" method="post">                                    <table class="table table-condensed table-idt font-sm">
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-left">Commissions Closing Year:</td>
+                                                <td class="text-left">
+                                                    <input class="form-control input-xs" data-val="true" data-val-number="The field Period must be a number." data-val-required="The Period field is required." id="Period" name="Period" placeholder="year" type="number" value="2026" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-left"></td>
+                                                <td class="text-left">
+                                                    <div class="pull-right">
+                                                        <button class="btn btn-primary m-t-xs" id="importProjects">
+                                                            <i class="fa fa-download"></i> Import
+                                                        </button>
+                                                        <div id="importProjects-spinner" class="p-color1 m-t-sm hidden">
+                                                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+</form>                                <span class="alert alert-info hidden" id="importProjects-response"></span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+    <div class="row hideTab" id="sampleTabContent" idt-tab-content>
+        <div class="panel panel-default idt-p">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="filter form-inline">
+                    <label class="input-xs m-l-md" for="As_of:">As of:</label>
+                    <div class="form-group">
+                        <input type="datetime-local" id="asOf" name="AsOf" class="form-control input-datetime-xs" value="2026-12-10T16:39:10"/>
+                    </div>
+                    <label class="input-xs m-l-md" for="Sample_size__max_100_:">Sample size (max 100):</label>
+                    <div class="form-group" style="width: 50px">
+                        <input class="form-control input-xs fix-width" data-val="true" data-val-number="The field SampleSize must be a number." data-val-required="The SampleSize field is required." id="sampleSize" name="SampleSize" placeholder="Size" type="text" value="10" />
+                    </div>
+                    <label class="input-xs m-l-md" for="Level:">Level:</label>
+                    <div class="form-group" style="width: 250px">
+                        <select Id="sampleLevelId" class="form-control input-xs form-control input-xs toSelect2" data-control="select2" data-minimum-input-length="0" data-placeholder="Level" data-val="true" data-val-required="The Level field is required." id="Level" name="Level" value="CorpAccount"><option></option><option selected="selected" value="0">CorpAccount</option><option value="1">Account</option><option value="2">Project</option><option value="3">BusinessUnitAccount</option></select>
+                    </div>
+                    <button onclick="accountPage.getSample()" class="btn btn-xs btn-primary"><i class="fa fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div id="sampleData" data-url="/Bonusable/Account/GetSample"></div>
+                <div id="sampleData-spinner" class="col-sm-offset-6 p-color1 m-t-lg m-b-lg hidden">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x m-t-sm"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+
+        </div>
+    </div>
+    <div id="modal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <span class="loading"></span>
+                <!--Loaded async-->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+    <div id="modal-lg" class="modal fade">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <span class="loading"></span>
+                <!--Loaded async-->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+    <div id="modal-overlay" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <span class="loading"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    
+<div id="modalYearPicker" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title" style="text-align-last: center">Extract payments</h4>
+            </div>
+<form action="/Bonusable/CommissionPayment/ExtractCommissionPayment" id="extractPaymentModal" method="get">                <div class="modal-body">
+                    <div class="row">
+                            <div id="yearDatePicker"></div>
+                            <input id="yearDatePickerInput" type="text" data-date-format="yyyy" name="period" hidden value="2026"/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-default" value="Download" />
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                </div>
+</form>        </div>
+    </div>
+</div>
+
+    
+<div id="modalMonthPicker" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title" style="text-align-last: center">Extract provisions</h4>
+            </div>
+<form action="/Bonusable/Commission/ExtractProvision" id="extractProvisionModal" method="get">                <div class="modal-body">
+                    <div class="row">
+                        <div id="monthDatePicker"></div>
+                        <input id="monthDatePickerInput" type="datetime" data-date-format="mm-yyyy" name="date" hidden value="10/12/2026 16:39:11" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-default" value="Download" />
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                </div>
+</form>        </div>
+    </div>
+</div>
+
+
+    <span id="AALibUrl" data-intlTelInput="/Bonusable/Scripts/intl-tel-input/js/utils.js"></span>
+    <script src="assets/js/scripts.js"></script>
+
+    
+    <script src="assets/js/account.js"></script>
+
+    <script>$(document).ready(function () { accountPage.init(''); });</script>
+
+    
+            <div id="message-hub-announcements-modal" class="modal fade"
+                fetch-url="/Bonusable/MessageHub/AppAnnouncements"
+                mark-as-read-url="/Bonusable/MessageHub/MarkAsRead"
+                react-url="/Bonusable/MessageHub/React"
+                remove-reaction-url="/Bonusable/MessageHub/RemoveReaction"
+                ck-content-url="https://qaarp.mantu.com/MessageHub-Api/Content/MessageHub.CkContent.css"
+                data-has-content="false">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                            <h4 class="modal-title">Latest News!</h4>
+                            <span class="modal-title-caption">Latest News!</span>
+                        </div>
+                        <div class="modal-body"></div>
+                        <div class="modal-footer">
+                            <div class="modal-actions reactions flex">
+                                <div>
+                                    <button type="button" class="btn btn-primary btn-like icon-btn" data-reaction-type="Like">
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="16px" width="16px" viewBox="0 -960 960 960">
+                                            <path d="M720-120H320v-520l280-280 50 50q7 7 11.5 19t4.5 23v14l-44 174h218q32 0 56 24t24 56v80q0 7-1.5 15t-4.5 15L794-168q-9 20-30 34t-44 14ZM240-640v520H80v-520h160Z"/>
+                                        </svg>
+                                    </button>
+                                    <span class="like-count"></span>
+                                </div>
+                                <div>
+                                    <button type="button" class="btn btn-primary btn-dislike icon-btn" data-reaction-type="Dislike">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="16px" height="16px">
+                                            <path d="M240-840h400v520L360-40l-50-50q-7-7-11.5-19t-4.5-23v-14l44-174H120q-32 0-56-24t-24-56v-80q0-7 1.5-15t4.5-15l120-282q9-20 30-34t44-14Zm480 520v-520h160v520H720Z"/>
+                                        </svg>
+                                    </button>
+                                    <span class="dislike-count"></span>
+                                </div>
+                            </div>
+                            <div class="flex flex-1"></div>
+                            <div class="modal-actions flex">
+                                <button type="button" class="btn btn-primary btn-mark-as-read">Mark as read</button>
+                                <div role="separator" class="divider"></div>
+                                <button type="button" class="btn btn-primary btn-read-later" data-dismiss="modal">Read later</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="message-hub-widget-button is-hidden" id="message-hub-widget" type="button" role="button">
+                <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512">
+                    <path fill="#fff" d="M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75H192 160 64c-35.3 0-64 28.7-64 64v96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V352l8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V300.4c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4V32zm-64 76.7V240 371.3C357.2 317.8 280.5 288 200.7 288H192V192h8.7c79.8 0 156.5-29.8 215.3-83.3z" />
+                </svg>
+            </button>
+            <div class="message-hub-slidepanel is-hidden" fetch-histories-url="/Bonusable/MessageHub/AppAnnouncementHistories">
+                <div class="panel panel-message-hub">
+                    <div class="panel-heading">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjMiIGhlaWdodD0iNTQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhtbDpzcGFjZT0icHJlc2VydmUiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjExOTIiIHk9IjMyIiB3aWR0aD0iNjMiIGhlaWdodD0iNTQiLz48L2NsaXBQYXRoPjxsaW5lYXJHcmFkaWVudCB4MT0iMzEuMzY1MSIgeTE9IjE2LjEyMDUiIHgyPSI2Ny41NzI5IiB5Mj0iMTYuMTIwNSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHNwcmVhZE1ldGhvZD0icGFkIiBpZD0iZmlsbDEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzQ4MERENSIgc3RvcC1vcGFjaXR5PSIwLjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QzFBREUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCB4MT0iNC44MjQ3NCIgeTE9IjU2LjI4MjciIHgyPSI0MS4wMzI2IiB5Mj0iNTYuMjgyNyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHNwcmVhZE1ldGhvZD0icGFkIiBpZD0iZmlsbDIiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhDMUFERSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ4MERENSIgc3RvcC1vcGFjaXR5PSIwLjUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjY2xpcDApIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTE5MiAtMzIpIj48cGF0aCBkPSJNNTEuMTI5MyA0OC40MDY1QzQ5LjQxNDEgNDguNDA3IDQ3Ljg2NyA0Ny4zNzY5IDQ3LjIwNTkgNDUuNzk0Mkw0MC4xNTc1IDI4LjkyNjVDMzkuMjUyNSAyNi43NjA2IDQwLjI3NDcgMjQuMjcxMiA0Mi40NDA1IDIzLjM2NjIgNDQuNjA2NiAyMi40NjEyIDQ3LjA5NTggMjMuNDgzNSA0OC4wMDA5IDI1LjY0OTNMNTUuMDQ4NyA0Mi41MTcxQzU1Ljk1MjcgNDQuNjg0NSA1NC45Mjg2IDQ3LjE3NDYgNTIuNzYwOSA0OC4wNzg4IDUyLjI0NCA0OC4yOTQzIDUxLjY4OTQgNDguNDA1NyA1MS4xMjkzIDQ4LjQwNjUiIGZpbGw9IiM4QzFBREUiIGZpbGwtb3BhY2l0eT0iMC44NSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDQwMSAwIDAgMSAxMTg3LjE2IDIyLjc5ODQpIi8+PHBhdGggZD0iTTM1LjYyODkgNDguNDA2NUMzMy4yODA3IDQ4LjQwMzMgMzEuMzc5NiA0Ni40OTY3IDMxLjM4MzEgNDQuMTQ4NSAzMS4zODM5IDQzLjQ5MDMgMzEuNTM3NiA0Mi44NDEzIDMxLjgzMjIgNDIuMjUyNUw0MC4yODA4IDI1LjM4NDVDNDEuMzMxOSAyMy4yODYgNDMuODg1MyAyMi40MzY5IDQ1Ljk4MzggMjMuNDg4IDQ4LjA4MjMgMjQuNTM5MSA0OC45MzE0IDI3LjA5MjUgNDcuODgwMyAyOS4xOTFMMzkuNDMxNyA0Ni4wNTg1QzM4LjcxMTEgNDcuNDk4NSAzNy4yMzg4IDQ4LjQwNzUgMzUuNjI4OSA0OC40MDY1IiBmaWxsPSIjOEMxQURFIiBmaWxsLW9wYWNpdHk9IjAuNzUiIHRyYW5zZm9ybT0ibWF0cml4KDEuMDA0MDEgMCAwIDEgMTE4Ny4xNiAyMi43OTg0KSIvPjxwYXRoIGQ9Ik0zNS42MzQ0IDQ4LjQwNjVDMzQuMDI0NSA0OC40MDczIDMyLjU1MjQgNDcuNDk4NSAzMS44MzE2IDQ2LjA1OTFMMjMuMzgzIDI5LjE5MUMyMi4zMzE5IDI3LjA5MjUgMjMuMTgxIDI0LjUzOTEgMjUuMjc5NSAyMy40ODggMjcuMzc4IDIyLjQzNjkgMjkuOTMxNCAyMy4yODYgMzAuOTgyNSAyNS4zODQ1TDM5LjQzMTEgNDIuMjUyM0M0MC40ODIgNDQuMzUyMSAzOS42MzE1IDQ2LjkwNjMgMzcuNTMxNyA0Ny45NTcxIDM2Ljk0MjcgNDguMjUxNyAzNi4yOTMyIDQ4LjQwNTcgMzUuNjM0NCA0OC40MDY1IiBmaWxsPSIjOEMxQURFIiBmaWxsLW9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0ibWF0cml4KDEuMDA0MDEgMCAwIDEgMTE4Ny4xNiAyMi43OTg0KSIvPjxwYXRoIGQ9Ik0yMC4xMzMyIDQ4LjQwNjVDMTcuNzg0NiA0OC40MDMzIDE1Ljg4MzEgNDYuNDk2NyAxNS44ODYyIDQ0LjE0ODIgMTUuODg2OSA0My41ODgxIDE1Ljk5ODMgNDMuMDM0IDE2LjIxMzggNDIuNTE3MUwyMy4yNjE0IDI1LjY0OTNDMjQuMTY2MyAyMy40ODM3IDI2LjY1NTQgMjIuNDYxOCAyOC44MjA5IDIzLjM2NjcgMzAuOTg2OCAyNC4yNzE3IDMyLjAwODcgMjYuNzYwOSAzMS4xMDM3IDI4LjkyNjVMMjQuMDU2MSA0NS43OTQyQzIzLjM5NSA0Ny4zNzY5IDIxLjg0NzcgNDguNDA3IDIwLjEzMjcgNDguNDA2NSIgZmlsbD0iIzhDMUFERSIgZmlsbC1vcGFjaXR5PSIwLjM4IiB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwNDAxIDAgMCAxIDExODcuMTYgMjIuNzk4NCkiLz48cGF0aCBkPSJNNjcuNTA5OCAxNC43NjM0QzY3LjM1ODQgMTMuNTU4MSA2Ni45MjM0IDEyLjM4MzkgNjYuMTU0NiAxMS41MTEzIDY1LjMwOTUgMTAuNTUxOSA2NC4xMzMgMTAuMDI0OSA2Mi45NTI1IDkuNjk2OTQgNTkuMDE4OCA4LjYwNDc0IDU0Ljg0MjcgOS40NzQ1MiA1MC45OTQ5IDEwLjg4NTYgNDguODkzMiAxMS42NTYzIDQ2Ljg0MjIgMTIuNTg2NyA0NC44NDQ3IDEzLjYzNTIgNDIuODQ3MiAxNC42ODM3IDQwLjg5NDcgMTUuODUzMyAzOC45OSAxNy4xIDM3LjA4MTMgMTguMzQ5OSAzNS4yMTU2IDE5LjY3OTEgMzMuMzc5NSAyMS4wNTM2IDMzLjAzOTkgMjEuMzA3NiAzMi43MDE0IDIxLjU2MzIgMzIuMzYzOSAyMS44MjAzIDMyLjA0MzcgMjIuMDY0MiAzMS43NzE1IDIyLjI5MzggMzEuNDc4IDIyLjU1OTQgMzEuMzY2OSAyMi42NTk5IDMxLjI5ODUgMjIuOTE3OCAzMS40NjYzIDIzLjAxMjcgMzEuNTc3NyAyMy4wNzU4IDMxLjcxIDIzLjAwMjEgMzEuODE2OCAyMi45MzA1IDM2LjUyMDYgMTkuNzc1OSA0MS41MjQxIDE3LjE1NjcgNDYuNzIwNSAxNS4xMjggNTAuMTEwMyAxMy44MDQ2IDUzLjYyMDQgMTIuNzI0OSA1Ny4yMTYxIDEyLjU1MDIgNTguNzk1MyAxMi40NzM1IDYwLjQwNjYgMTIuNTc2NyA2MS44OTQ4IDEzLjE1OTkgNjMuMzgzMSAxMy43NDMxIDY0Ljc0NTQgMTQuODQ2NCA2NS40NTk2IDE2LjM4OSA2NS45NjMyIDE3LjQ3OCA2Ni4xMjIzIDE4Ljc0NDkgNjUuOTU3MSAxOS45NTE5IDY1LjkyNTYgMjAuMTgwNCA2NS45MzA2IDIwLjQ5NTEgNjYuMTM3NCAyMC41NDYgNjYuMjczNyAyMC41Nzk0IDY2LjM5ODUgMjAuNDU4OCA2Ni40ODg0IDIwLjM0MTkgNjYuODM1NyAxOS44ODkxIDY3LjA0MjIgMTkuMzI3OSA2Ny4xNzc3IDE4Ljc5MDggNjcuMzM2NCAxOC4xNjUxIDY3LjQ0OTYgMTcuNTI4NyA2Ny41MTU2IDE2Ljg4NjYgNjcuNTc1IDE2LjMzNSA2Ny41ODggMTUuNzc5MyA2Ny41NTM4IDE1LjIyNTUgNjcuNTQzNyAxNS4wNzE0IDY3LjUyOTIgMTQuOTE3NCA2Ny41MDk4IDE0Ljc2MzRaIiBmaWxsPSJ1cmwoI2ZpbGwxKSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDQwMSAwIDAgMSAxMTg3LjE2IDIyLjc5ODQpIi8+PHBhdGggZD0iTTQuODg3ODQgNTcuNjM5OEM1LjAzOTIgNTguODQ1MiA1LjQ3NDIzIDYwLjAxOTUgNi4yNDMgNjAuODkyMiA3LjA4ODEzIDYxLjg1MTMgOC4yNjQ2MiA2Mi4zNzg2IDkuNDQ1MSA2Mi43MDYzIDEzLjM3ODkgNjMuNzk4NSAxNy41NTQ5IDYyLjkyOSAyMS40MDI4IDYxLjUxNzYgMjMuNTA0NCA2MC43NDcgMjUuNTU1NSA1OS44MTY1IDI3LjU1MyA1OC43NjgzIDI5LjU1MDUgNTcuNzIwMSAzMS41MDI5IDU2LjU1IDMzLjQwNzYgNTUuMzAzMiAzNS4zMTYzIDU0LjA1MzMgMzcuMTgyMSA1Mi43MjQ0IDM5LjAxODEgNTEuMzQ5OCAzOS4zNTc3IDUxLjA5NTYgMzkuNjk2MiA1MC44NDAxIDQwLjAzMzcgNTAuNTgyOSA0MC4zNTM5IDUwLjMzOTMgNDAuNjI2MiA1MC4xMDk3IDQwLjkxOTYgNDkuODQzOCA0MS4wMzA3IDQ5Ljc0MzQgNDEuMDk5MSA0OS40ODU3IDQwLjkzMTMgNDkuMzkwNSA0MC44MiA0OS4zMjc0IDQwLjY4NzcgNDkuNDAxMSA0MC41ODA5IDQ5LjQ3MjcgMzUuODc3IDUyLjYyNzMgMzAuODczNiA1NS4yNDY1IDI1LjY3NzIgNTcuMjc1MyAyMi4yODc0IDU4LjU5ODkgMTguNzc3MyA1OS42Nzg0IDE1LjE4MTUgNTkuODUzMSAxMy42MDIzIDU5LjkyOTkgMTEuOTkxMSA1OS44MjY1IDEwLjUwMjggNTkuMjQzMyA5LjAxNDU4IDU4LjY2MDEgNy42NTI3OCA1Ny41NTYzIDYuOTM4NjIgNTYuMDE0NyA2LjQzNDkzIDU0LjkyNTcgNi4yNzQ1NSA1My42NTkxIDYuNDQxMDMgNTIuNDUxOCA2LjQ3MjU4IDUyLjIyMzMgNi40Njc1NCA1MS45MDg3IDYuMjYwNzcgNTEuODU4IDYuMTI0NTEgNTEuODI0NCA1Ljk5OTY1IDUxLjk0NSA1LjkwOTc4IDUyLjA2MTkgNS41NjI1IDUyLjUxNDcgNS4zNTU5OSA1My4wNzU5IDUuMjE5MiA1My42MTMyIDUuMDYwNDkgNTQuMjM5MSA0Ljk0NzggNTQuODc1OSA0Ljg4MiA1NS41MTgyIDQuODIyNTIgNTYuMDY5OSA0LjgwOTc0IDU2LjYyNTIgNC44NDM4MyA1Ny4xNzkgNC44NTM5IDU3LjMzMjUgNC44Njg1NiA1Ny40ODYgNC44ODc4NCA1Ny42Mzk4WiIgZmlsbD0idXJsKCNmaWxsMikiIHRyYW5zZm9ybT0ibWF0cml4KDEuMDA0MDEgMCAwIDEgMTE4Ny4xNiAyMi43OTg0KSIvPjwvZz48L3N2Zz4=" class="logo" alt="Mantu Logo">
+                        <button type="button" class="close">
+                            <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+                        </button>
+                        <div class="search-container d-flex justify-content-center h-100">
+                            <div class="search-bar">
+                                <input class="search_input" type="text" name="search" placeholder="Search announcement subject">
+                                <a href="#" class="search-icon"><i class="fa fa-search"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="announcement-header">
+                        <div class="announcement-header-item">Announcements</div>
+                    </div>
+                    <div class="announcement-container">
+                        <div class="no-data is-hidden">
+                            <div class="no-data-message">There's no announcement</div>
+                        </div>
+                        <div class="loading-indicator">
+                            <em class="fa fa-spin fa-spinner fa-2x"></em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <script src="assets/js/MessageHub.js"></script>
+        
+</body>
+</html>
